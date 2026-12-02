@@ -1,0 +1,42 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  worker:
+    name: Python worker (lint + unit tests)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: temporal-worker
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+          cache-dependency-glob: temporal-worker/uv.lock
+      - name: Install
+        run: uv sync --locked --extra test --extra dev
+      - name: Lint (ruff)
+        run: uv run ruff check src tests
+      - name: Unit tests
+        # No network and no API keys in CI: tests that need them carry the integration/arxiv/openai/temporal markers and are skipped.
+        run: uv run pytest tests/unit -m "not integration and not arxiv and not openai and not temporal" -v
+
+  worker-image:
+    name: Worker Docker image builds
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/build-push-action@v6
+        with:
+          context: temporal-worker
+          push: false

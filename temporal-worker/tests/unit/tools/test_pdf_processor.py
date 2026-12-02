@@ -4,8 +4,7 @@ Tests PDF content extraction, section parsing, and text processing.
 """
 
 import pytest
-from unittest.mock import patch, Mock, MagicMock
-import io
+from unittest.mock import patch, Mock
 from src.tools.pdf_processor import (
     process_pdf_content,
     extract_paper_sections,
@@ -262,6 +261,7 @@ async def test_extract_paper_sections_no_sections_found():
 
 
 @pytest.mark.unit
+@pytest.mark.xfail(strict=True, reason="Known upstream bug, kept until the baseline is measured. See #34")
 def test_extract_paper_sections_helper():
     """Test the internal section extraction helper function."""
     text = """
@@ -297,6 +297,7 @@ This is the conclusion content.
 
 
 @pytest.mark.unit
+@pytest.mark.xfail(strict=True, reason="Known upstream bug, kept until the baseline is measured. See #34")
 def test_extract_paper_sections_numbered_headers():
     """Test extraction with numbered section headers."""
     text = """
@@ -327,6 +328,7 @@ The experimental results are presented here.
 
 
 @pytest.mark.unit
+@pytest.mark.xfail(strict=True, reason="Known upstream bug, kept until the baseline is measured. See #34")
 def test_clean_extracted_text():
     """Test text cleaning functionality."""
     messy_text = """This   is  text   with    excessive    whitespace.

@@ -7,10 +7,8 @@ import asyncio
 import logging
 import os
 from pathlib import Path
-from typing import List
 
 from dotenv import load_dotenv
-from temporalio import activity, workflow
 from temporalio.client import Client
 from temporalio.worker import Worker
 
@@ -18,13 +16,15 @@ from temporalio.worker import Worker
 env_path = Path(__file__).parent.parent.parent / '.env'
 load_dotenv(env_path)
 
+# Imports below run after load_dotenv() on purpose: workflows and activities
+# may read environment variables (e.g. API keys) at import time.
 # Import workflows
-from src.workflows.research_workflow import ResearchWorkflow
+from src.workflows.research_workflow import ResearchWorkflow  # noqa: E402
 
 # Import activities
-from src.activities.dynamic_tool_activity import dynamic_tool_activity
-from src.activities.llm_activities import llm_analyze, llm_plan_research
-from src.activities.tool_registry_activities import get_available_tools, get_tool_descriptions, validate_tool_usage
+from src.activities.dynamic_tool_activity import dynamic_tool_activity  # noqa: E402
+from src.activities.llm_activities import llm_analyze, llm_plan_research  # noqa: E402
+from src.activities.tool_registry_activities import get_available_tools, get_tool_descriptions, validate_tool_usage  # noqa: E402
 
 
 # Configure logging

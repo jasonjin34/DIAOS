@@ -6,9 +6,7 @@ Replaces custom implementation with actual JSON-RPC communication.
 import asyncio
 import json
 import os
-import subprocess
 import logging
-from datetime import datetime
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
@@ -16,11 +14,11 @@ from typing import Any, Dict, List, Optional
 import arxiv
 
 # Imports needed for test patching compatibility
-import requests
+import requests  # noqa: F401  (patched in tests)
 try:
     from src.tools.citation_analyzer import extract_citations
 except ImportError:
-    from citation_analyzer import extract_citations
+    from citation_analyzer import extract_citations  # noqa: F401  (patched in tests)
 
 
 class ArxivMCPServerClient:

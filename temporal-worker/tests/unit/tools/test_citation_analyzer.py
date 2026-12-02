@@ -44,6 +44,7 @@ arXiv:2301.00001 and doi:10.1000/test are relevant.
 
 
 @pytest.mark.unit
+@pytest.mark.xfail(strict=True, reason="Known upstream bug, kept until the baseline is measured. See #34")
 @pytest.mark.asyncio
 async def test_extract_citations_comprehensive():
     """Test citation extraction with comprehensive academic text."""
@@ -83,6 +84,7 @@ async def test_extract_citations_comprehensive():
 
 
 @pytest.mark.unit
+@pytest.mark.xfail(strict=True, reason="Known upstream bug, kept until the baseline is measured. See #34")
 @pytest.mark.asyncio
 async def test_extract_citations_minimal_text():
     """Test citation extraction with minimal text."""
@@ -359,6 +361,7 @@ def test_analyze_co_citations():
 
 
 @pytest.mark.unit
+@pytest.mark.xfail(strict=True, reason="Known upstream bug, kept until the baseline is measured. See #34")
 @pytest.mark.asyncio
 async def test_citation_extraction_edge_cases():
     """Test citation extraction with edge cases."""

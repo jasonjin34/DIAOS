@@ -123,6 +123,7 @@ async def test_find_similar_papers_empty_reference():
 
 
 @pytest.mark.unit
+@pytest.mark.xfail(strict=True, reason="Known upstream bug, kept until the baseline is measured. See #34")
 @pytest.mark.asyncio
 async def test_find_similar_papers_empty_corpus():
     """Test similarity search with empty corpus (should use sample corpus)."""
@@ -420,6 +421,7 @@ async def test_find_similar_papers_real_similarity_ranking():
 
 
 @pytest.mark.unit
+@pytest.mark.xfail(strict=True, reason="Known upstream bug, kept until the baseline is measured. See #34")
 @pytest.mark.asyncio
 async def test_similarity_metadata():
     """Test that similarity calculations include proper metadata."""

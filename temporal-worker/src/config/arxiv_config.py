@@ -4,7 +4,6 @@ Configuration settings for arXiv MCP client and local storage.
 
 import os
 from pathlib import Path
-from typing import Optional
 
 
 class ArxivConfig:
